@@ -539,7 +539,7 @@ function App() {
       case 'leaderboard':
         return <Leaderboard userPoints={points} t={t} userId={auth.currentUser?.uid} />;
       case 'leagues':
-        return <Leagues userProfile={userProfile} t={t} />;
+        return <Leagues userProfile={{ ...userProfile, points }} t={t} />;
       case 'profile':
         return <Profile userProfile={userProfile} onUpdateProfile={setUserProfile} t={t} />;
       case 'properties':

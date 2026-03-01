@@ -14,6 +14,17 @@ export default function Leagues({ userProfile, t }) {
     const [joinCode, setJoinCode] = useState('');
     const [error, setError] = useState('');
 
+    const userTier = leagueService.getTier(userProfile?.points || 0);
+    const tiers = [
+        { name: 'Bronze', min: 0 },
+        { name: 'Silver', min: 500 },
+        { name: 'Gold', min: 2500 },
+        { name: 'Platinum', min: 10000 },
+        { name: 'Diamond', min: 50000 }
+    ];
+    const points = userProfile?.points || 0;
+    const nextTier = tiers.find(t => t.min > points);
+
     useEffect(() => {
         loadLeagues();
     }, []);
@@ -156,6 +167,41 @@ export default function Leagues({ userProfile, t }) {
                     <div className="space-y-6">
                         <div className="flex items-center justify-between">
                             <h2 className="text-2xl font-black text-white italic">{t('leagues.title')}</h2>
+                        </div>
+
+                        {/* Tier Progress Card */}
+                        <div className="bg-gradient-to-br from-gray-900 to-black border border-white/10 rounded-2xl p-6 shadow-xl relative overflow-hidden group">
+                            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
+                                <Crown size={80} className="text-white" />
+                            </div>
+
+                            <div className="flex items-center gap-4 mb-4">
+                                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow-lg ${userTier.bg}`}>
+                                    {userTier.icon}
+                                </div>
+                                <div>
+                                    <div className={`text-xs font-black uppercase tracking-widest ${userTier.color}`}>Current Status</div>
+                                    <div className="text-2xl font-black text-white tracking-tighter uppercase">{userTier.name} League</div>
+                                </div>
+                            </div>
+
+                            {/* Progress bar to next tier */}
+                            {nextTier && (
+                                <div className="space-y-2">
+                                    <div className="flex justify-between text-[10px] font-bold uppercase tracking-widest">
+                                        <span className="text-gray-500">Progress to {nextTier.name}</span>
+                                        <span className="text-white">{points.toLocaleString()} / {nextTier.min.toLocaleString()} pts</span>
+                                    </div>
+                                    <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+                                        <motion.div
+                                            initial={{ width: 0 }}
+                                            animate={{ width: `${Math.min(100, (points / nextTier.min) * 100)}%` }}
+                                            className={`h-full ${userTier.color.replace('text', 'bg')} shadow-[0_0_10px_rgba(255,255,255,0.2)]`}
+                                        />
+                                    </div>
+                                    <p className="text-[10px] text-gray-400 italic">Earn {(nextTier.min - points).toLocaleString()} more points to level up!</p>
+                                </div>
+                            )}
                         </div>
 
                         {/* Action Buttons */}

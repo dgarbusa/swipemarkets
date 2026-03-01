@@ -101,5 +101,14 @@ export const leagueService = {
             ids.push(leagueId);
             localStorage.setItem(USER_LEAGUES_KEY, JSON.stringify(ids));
         }
+    },
+
+    // Tier System Logic
+    getTier: (points) => {
+        if (points >= 50000) return { key: 'diamond', name: 'Diamond', color: 'text-cyan-400', bg: 'bg-cyan-500/20', icon: '💎', min: 50000 };
+        if (points >= 10000) return { key: 'platinum', name: 'Platinum', color: 'text-indigo-400', bg: 'bg-indigo-500/20', icon: '⚛️', min: 10000 };
+        if (points >= 2500) return { key: 'gold', name: 'Gold', color: 'text-yellow-400', bg: 'bg-yellow-500/20', icon: '👑', min: 2500 };
+        if (points >= 500) return { key: 'silver', name: 'Silver', color: 'text-gray-300', bg: 'bg-gray-500/20', icon: '🥈', min: 500 };
+        return { key: 'bronze', name: 'Bronze', color: 'text-orange-400', bg: 'bg-orange-500/20', icon: '🥉', min: 0 };
     }
 };

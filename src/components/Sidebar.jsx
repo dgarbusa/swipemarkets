@@ -10,10 +10,10 @@ import {
     RefreshCw
 } from 'lucide-react';
 import LadderIcon from './icons/LadderIcon';
-import { userService } from '../services/userService';
-import { auth } from '../services/firebase';
+import { leagueService } from '../services/leagueService';
 
 export default function Sidebar({ currentView, setView, onLogout, userProfile, selectedProvider, onSelectProvider, points = 0, t, onReset }) {
+    const userTier = leagueService.getTier(points);
     const menuItems = [
         { id: 'markets', label: t('nav.markets'), icon: Layers },
         { id: 'portfolio', label: t('nav.predictions'), icon: Briefcase },
@@ -85,7 +85,9 @@ export default function Sidebar({ currentView, setView, onLogout, userProfile, s
                     </div>
                     <div className="flex-1 overflow-hidden text-left">
                         <div className={`text-sm font-bold truncate ${currentView === 'profile' ? 'text-cyan-400' : 'text-white'}`}>{userProfile?.name || 'User'}</div>
-                        <div className="text-xs text-gray-500 truncate">{t('nav.freeTier')}</div>
+                        <div className={`text-[10px] font-black uppercase tracking-tighter px-1.5 py-0.5 rounded inline-block mt-0.5 ${userTier.bg} ${userTier.color}`}>
+                            {userTier.icon} {t(`leagues.tiers.${userTier.key}`)}
+                        </div>
                     </div>
                 </button>
 

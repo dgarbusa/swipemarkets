@@ -60,7 +60,14 @@ export const translations = {
             members: "Members",
             rank: "Rank",
             endsIn: "Ends in",
-            days: "days"
+            days: "days",
+            tiers: {
+                bronze: "Bronze",
+                silver: "Silver",
+                gold: "Gold",
+                platinum: "Platinum",
+                diamond: "Diamond"
+            }
         },
         ai: {
             title: "AI Analyst",
@@ -193,7 +200,14 @@ export const translations = {
             members: "Mitglieder",
             rank: "Rang",
             endsIn: "Endet in",
-            days: "Tagen"
+            days: "Tagen",
+            tiers: {
+                bronze: "Bronze",
+                silver: "Silber",
+                gold: "Gold",
+                platinum: "Platin",
+                diamond: "Diamant"
+            }
         },
         ai: {
             title: "KI Analyst",

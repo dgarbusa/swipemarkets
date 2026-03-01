@@ -23,7 +23,8 @@ const generateBigMockData = (baseData, count = 20) => {
                 title: i === 0 ? item.title : `${item.title} (Batch ${i + 1})`,
                 volume: Math.floor(item.volume * (0.8 + Math.random() * 0.4)), // Randomize volume slightly
                 probability: randomProb,
-                endDate: endDate
+                endDate: endDate,
+                isLive: false
             });
         });
     }
